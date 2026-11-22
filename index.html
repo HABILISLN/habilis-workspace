@@ -1,0 +1,712 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hábilis Workspace | Central de Gestão</title>
+<style>
+:root{
+  --navy:#0f2a44;
+  --ink:#2b2e34;
+  --teal:#138a80;
+  --cyan:#2aa9bb;
+  --bg:#f5f8fa;
+  --line:#e3e9ee;
+  --muted:#6b7a88;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Segoe UI',Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+}
+button,input{font:inherit}
+button{cursor:pointer}
+aside{
+  position:fixed;
+  inset:0 auto 0 0;
+  width:252px;
+  background:var(--navy);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  padding:30px 17px;
+  z-index:2;
+}
+.brand{
+  font-size:26px;
+  font-weight:750;
+  letter-spacing:3px;
+  padding:0 12px;
+}
+.brand small{
+  display:block;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:500;
+  margin-top:5px;
+  color:#b7d3db;
+}
+.nav{
+  margin-top:36px;
+  display:grid;
+  gap:5px;
+}
+.nav button{
+  background:none;
+  border:0;
+  color:#c9d6df;
+  text-align:left;
+  padding:12px 14px;
+  border-radius:9px;
+  font-size:13px;
+}
+.nav button.active,.nav button:hover{
+  background:#21445f;
+  color:white;
+}
+.sidefoot{
+  margin-top:auto;
+  border-top:1px solid #36526a;
+  padding:18px 10px 0;
+  font-size:12px;
+  color:#d7e3eb;
+}
+.sidefoot span{
+  display:block;
+  color:#9eb5c4;
+  font-size:11px;
+  margin-top:4px;
+}
+main{
+  margin-left:252px;
+  min-height:100vh;
+}
+header{
+  height:82px;
+  background:white;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 36px;
+}
+.eyebrow{
+  text-transform:uppercase;
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--teal);
+  font-weight:700;
+}
+.topright{
+  font-size:12px;
+  color:var(--muted);
+}
+.avatar{
+  display:inline-grid;
+  place-items:center;
+  background:#e4f4f2;
+  color:var(--teal);
+  border-radius:50%;
+  width:34px;
+  height:34px;
+  margin-left:12px;
+  font-weight:700;
+}
+.content{
+  max-width:1280px;
+  margin:auto;
+  padding:38px 36px;
+}
+h1{
+  font-size:29px;
+  color:var(--navy);
+  margin:5px 0 9px;
+  letter-spacing:-.6px;
+}
+p.lead{
+  color:var(--muted);
+  font-size:14px;
+  margin:0 0 28px;
+  line-height:1.6;
+}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+.card,.panel{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:22px;
+}
+.card .num{
+  font-size:29px;
+  font-weight:700;
+  color:var(--navy);
+  margin-top:15px;
+}
+.card .label{
+  font-size:12px;
+  color:var(--muted);
+}
+.card .detail{
+  font-size:11px;
+  color:var(--teal);
+  margin-top:10px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:18px;
+  margin-top:20px;
+}
+.panel h2{
+  font-size:16px;
+  color:var(--navy);
+  margin:0 0 18px;
+}
+.item{
+  padding:13px 0;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+}
+.item strong{
+  display:block;
+  font-size:13px;
+}
+.item small{
+  display:block;
+  color:var(--muted);
+  margin-top:5px;
+}
+.tag{
+  font-size:10px;
+  padding:6px 9px;
+  background:#e7f5f1;
+  color:#13796c;
+  border-radius:20px;
+  white-space:nowrap;
+}
+.tag.gray{
+  background:#eef1f4;
+  color:#687783;
+}
+.toolbar{
+  display:flex;
+  gap:10px;
+  justify-content:space-between;
+  align-items:center;
+  margin:0 0 20px;
+  flex-wrap:wrap;
+}
+.btn{
+  border:0;
+  background:var(--navy);
+  color:white;
+  padding:11px 16px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:600;
+}
+.btn.secondary{
+  background:white;
+  color:var(--navy);
+  border:1px solid var(--line);
+}
+.btn:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+.search{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:11px 14px;
+  min-width:240px;
+  font-size:12px;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+}
+th,td{
+  text-align:left;
+  padding:17px 18px;
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+}
+th{
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:var(--muted);
+  background:#fafdfe;
+}
+tr:last-child td{border-bottom:0}
+.modules{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.module{
+  padding:22px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+}
+.module b{
+  display:block;
+  color:var(--navy);
+  font-size:15px;
+}
+.module p{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+.module span{
+  font-size:10px;
+  color:var(--teal);
+  font-weight:700;
+  letter-spacing:1px;
+}
+.notice{
+  background:#eaf4f5;
+  border-left:3px solid var(--cyan);
+  padding:14px 18px;
+  font-size:12px;
+  line-height:1.6;
+  color:#345663;
+  border-radius:5px;
+  margin-bottom:22px;
+}
+footer{
+  padding:22px 36px;
+  font-size:11px;
+  color:#8795a0;
+}
+.mobilebar{display:none}
+.hidden{display:none!important}
+@media(max-width:1050px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .modules{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  aside{
+    transform:translateX(-100%);
+    transition:transform .2s;
+  }
+  aside.open{transform:translateX(0)}
+  main{margin:0}
+  header{height:68px;padding:0 18px}
+  .content{padding:26px 18px}
+  .mobilebar{
+    display:block;
+    background:transparent;
+    border:0;
+    font-size:24px;
+    color:var(--navy);
+    margin-right:10px;
+  }
+  .headleft{display:flex;align-items:center}
+  .topright{font-size:0}
+  .avatar{font-size:12px}
+  .cards{gap:10px}
+  .card{padding:16px}
+  .modules{grid-template-columns:1fr}
+  .grid{gap:12px}
+  .panel{padding:18px}
+  .tablewrap{overflow-x:auto}
+  table{min-width:600px}
+  h1{font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<aside id="sidebar">
+  <div class="brand">HÁBILIS<small>WORKSPACE</small></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="sidefoot">
+    Ambiente administrativo
+    <span>Protótipo de navegação · sem dados reais</span>
+  </div>
+</aside>
+
+<main>
+  <header>
+    <div class="headleft">
+      <button class="mobilebar" id="menu" aria-label="Abrir menu">☰</button>
+      <div>
+        <div class="eyebrow">Desenvolvimento humano & governança</div>
+        <strong style="font-size:13px;color:var(--navy)">Central de Gestão</strong>
+      </div>
+    </div>
+    <div class="topright">
+      Administradora Geral <span class="avatar">HS</span>
+    </div>
+  </header>
+  <section class="content" id="view" aria-live="polite"></section>
+  <footer>
+    Hábilis · Competência que sustenta resultados. | Protótipo demonstrativo
+  </footer>
+</main>
+
+<script>
+const pages=[
+  ['dashboard','Visão geral'],
+  ['empresas','Empresas'],
+  ['usuarios','Usuários e acessos'],
+  ['ferramentas','Ferramentas'],
+  ['academia','Academia Hábilis'],
+  ['avaliacoes','Avaliações'],
+  ['atividades','Atividades e devolutivas'],
+  ['crm','CRM'],
+  ['pdsa','PDSA Vivo'],
+  ['indicadores','Indicadores']
+];
+
+const nav=document.getElementById('nav');
+const view=document.getElementById('view');
+let current='dashboard';
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+function tag(t,gray=false){
+  return `<span class="tag ${gray?'gray':''}">${escapeHtml(t)}</span>`;
+}
+
+function title(t,d){
+  return `<div class="eyebrow">Hábilis Workspace</div>
+  <h1>${t}</h1>
+  <p class="lead">${d}</p>`;
+}
+
+function warning(){
+  return `<div class="notice">
+    <b>Ambiente de demonstração.</b>
+    As informações exibidas são fictícias.
+    Cadastros, publicações, permissões e autenticação serão habilitados
+    somente após integração segura com o banco de dados.
+  </div>`;
+}
+
+function renderNav(){
+  nav.innerHTML=pages.map(([id,label])=>
+    `<button type="button" data-page="${id}"
+    class="${current===id?'active':''}">${label}</button>`
+  ).join('');
+
+  nav.querySelectorAll('button').forEach(b=>
+    b.addEventListener('click',()=>go(b.dataset.page))
+  );
+}
+
+function go(id){
+  current=id;
+  renderNav();
+  render();
+  document.getElementById('sidebar').classList.remove('open');
+  window.scrollTo(0,0);
+}
+
+function card(label,num,detail){
+  return `<article class="card">
+    <div class="label">${label}</div>
+    <div class="num">${num}</div>
+    <div class="detail">${detail}</div>
+  </article>`;
+}
+
+function dashboard(){
+  return title(
+    'Uma operação conectada.',
+    'Acompanhe clientes, desenvolvimento, entregas e melhoria contínua em uma única visão executiva.'
+  )+warning()+`
+  <div class="cards">
+    ${card('Empresas acompanhadas','08','Carteira demonstrativa')}
+    ${card('Usuários ativos','32','Acessos ilustrativos')}
+    ${card('Atividades em andamento','14','Execução acompanhada')}
+    ${card('Treinamentos publicados','06','Academia Hábilis')}
+  </div>
+  <div class="grid">
+    <section class="panel">
+      <h2>Prioridades da operação</h2>
+      <div class="item">
+        <div>
+          <strong>Diagnóstico de maturidade organizacional</strong>
+          <small>Empresa Alfa · Entrega prevista</small>
+        </div>
+        ${tag('Em análise')}
+      </div>
+      <div class="item">
+        <div>
+          <strong>Trilha de desenvolvimento de lideranças</strong>
+          <small>Empresa Beta · Capacitação</small>
+        </div>
+        ${tag('Em andamento')}
+      </div>
+      <div class="item">
+        <div>
+          <strong>Plano de melhoria da governança</strong>
+          <small>Empresa Gama · PDSA Vivo</small>
+        </div>
+        ${tag('Acompanhamento')}
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Seu ambiente de gestão</h2>
+      <div class="item">
+        <div>
+          <strong>Empresas e acessos</strong>
+          <small>Organize clientes e usuários</small>
+        </div>
+        <button class="btn secondary" data-go="empresas">Acessar</button>
+      </div>
+      <div class="item">
+        <div>
+          <strong>Biblioteca de ferramentas</strong>
+          <small>Prepare aplicações e devolutivas</small>
+        </div>
+        <button class="btn secondary" data-go="ferramentas">Acessar</button>
+      </div>
+      <div class="item">
+        <div>
+          <strong>Academia Hábilis</strong>
+          <small>Estruture treinamentos e avaliações</small>
+        </div>
+        <button class="btn secondary" data-go="academia">Acessar</button>
+      </div>
+    </section>
+  </div>`;
+}
+
+const sampleCompanies=[
+  ['Empresa Alfa','Consultoria em governança','Ativa'],
+  ['Empresa Beta','Desenvolvimento de lideranças','Ativa'],
+  ['Empresa Gama','Estruturação de processos','Inativa']
+];
+
+function companies(){
+  return title(
+    'Empresas',
+    'Gerencie a carteira de clientes e o vínculo entre contratos, usuários e soluções.'
+  )+warning()+`
+  <div class="toolbar">
+    <input class="search" id="filter"
+      placeholder="Buscar empresa..." aria-label="Buscar empresa">
+    <button class="btn" disabled>+ Nova empresa</button>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Empresa</th>
+          <th>Escopo</th>
+          <th>Status</th>
+          <th>Acesso</th>
+        </tr>
+      </thead>
+      <tbody id="rows">
+        ${sampleCompanies.map(r=>`
+          <tr>
+            <td><b>${r[0]}</b></td>
+            <td>${r[1]}</td>
+            <td>${tag(r[2],r[2]==='Inativa')}</td>
+            <td>Somente demonstração</td>
+          </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+const sampleUsers=[
+  ['Ana Martins','Empresa Alfa','Gestora','Ativo'],
+  ['Carlos Lima','Empresa Beta','Colaborador','Inativo'],
+  ['Marina Costa','Empresa Alfa','Administradora do cliente','Ativo']
+];
+
+function users(){
+  return title(
+    'Usuários e acessos',
+    'Crie usuários do Portal do Cliente, defina perfis, permissões e situação cadastral.'
+  )+warning()+`
+  <div class="toolbar">
+    <input class="search" id="filter"
+      placeholder="Buscar usuário ou empresa..." aria-label="Buscar usuário">
+    <button class="btn" disabled>+ Novo usuário</button>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Usuário</th>
+          <th>Empresa</th>
+          <th>Perfil</th>
+          <th>Situação</th>
+        </tr>
+      </thead>
+      <tbody id="rows">
+        ${sampleUsers.map(r=>`
+          <tr>
+            ${r.slice(0,3).map(x=>`<td>${x}</td>`).join('')}
+            <td>${tag(r[3],r[3]==='Inativo')}</td>
+          </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>
+  <div class="panel" style="margin-top:18px">
+    <h2>Administradora principal prevista</h2>
+    <div class="item">
+      <div>
+        <strong>heliene.sanches@somoshabilis.com.br</strong>
+        <small>Super Admin · configuração pendente de autenticação</small>
+      </div>
+      ${tag('Planejado',true)}
+    </div>
+  </div>`;
+}
+
+const catalog={
+  ferramentas:[
+    'Diagnóstico de maturidade',
+    'Matriz de competências',
+    'Avaliação de processos',
+    'Plano de ação estruturado',
+    'Pesquisa organizacional',
+    'Biblioteca de arquivos'
+  ],
+  academia:[
+    'Biblioteca de treinamentos',
+    'Trilhas de aprendizagem',
+    'Publicação por empresa',
+    'Acompanhamento de conclusão',
+    'Certificados',
+    'Avaliação de eficácia'
+  ],
+  avaliacoes:[
+    'Avaliação diagnóstica',
+    'Questionários com pontuação',
+    'Avaliação de aprendizagem',
+    'Avaliação de reação',
+    'Avaliação de competências',
+    'Resultados por ciclo'
+  ],
+  atividades:[
+    'Distribuição de atividades',
+    'Prazos e responsáveis',
+    'Envio de evidências',
+    'Análise de respostas',
+    'Solicitação de ajustes',
+    'Devolutivas e aprovações'
+  ],
+  crm:[
+    'Cadastro de oportunidades',
+    'Funil comercial',
+    'Propostas e contratos',
+    'Histórico de relacionamento',
+    'Próximos contatos',
+    'Conversão em projetos'
+  ],
+  pdsa:[
+    'Planejar · Plan',
+    'Executar · Do',
+    'Estudar · Study',
+    'Agir · Act',
+    'Registro de evidências',
+    'Acompanhamento de ciclos'
+  ],
+  indicadores:[
+    'Visão consolidada',
+    'Filtros por empresa',
+    'Adesão a treinamentos',
+    'Evolução de competências',
+    'Prazos e entregas',
+    'Efetividade das ações'
+  ]
+};
+
+const descriptions={
+  ferramentas:'Crie e publique instrumentos de consultoria e receba respostas estruturadas ou arquivos preenchidos.',
+  academia:'Disponibilize conteúdos, organize trilhas e acompanhe o desenvolvimento dos participantes.',
+  avaliacoes:'Construa avaliações, configure critérios de aprovação e analise resultados.',
+  atividades:'Direcione demandas ao cliente, acompanhe entregas e realize devolutivas.',
+  crm:'Organize oportunidades, relacionamento comercial e contratos.',
+  pdsa:'Conecte diagnósticos e entregas a ciclos de melhoria contínua.',
+  indicadores:'Acompanhe a evolução dos clientes e os resultados da operação.'
+};
+
+function modulePage(id){
+  return title(
+    pages.find(p=>p[0]===id)[1],
+    descriptions[id]
+  )+warning()+`
+  <div class="modules">
+    ${catalog[id].map((s,i)=>`
+      <article class="module">
+        <span>RECURSO ${String(i+1).padStart(2,'0')}</span>
+        <h2 style="font-size:16px;margin:13px 0;color:var(--navy)">
+          ${s}
+        </h2>
+        <p>Estrutura prevista para gestão e acompanhamento no ecossistema Hábilis.</p>
+        ${tag('Em desenvolvimento',true)}
+      </article>`).join('')}
+  </div>`;
+}
+
+function render(){
+  view.innerHTML=
+    current==='dashboard' ? dashboard() :
+    current==='empresas' ? companies() :
+    current==='usuarios' ? users() :
+    modulePage(current);
+
+  view.querySelectorAll('[data-go]').forEach(b=>
+    b.addEventListener('click',()=>go(b.dataset.go))
+  );
+
+  const filter=document.getElementById('filter');
+
+  if(filter){
+    filter.addEventListener('input',()=>{
+      const q=filter.value.toLocaleLowerCase('pt-BR');
+      document.querySelectorAll('#rows tr').forEach(tr=>
+        tr.classList.toggle(
+          'hidden',
+          !tr.textContent.toLocaleLowerCase('pt-BR').includes(q)
+        )
+      );
+    });
+  }
+}
+
+document.getElementById('menu').addEventListener('click',()=>
+  document.getElementById('sidebar').classList.toggle('open')
+);
+
+renderNav();
+render();
+</script>
+</body>
+</html>
