@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hábilis Workspace</title><style>
+<title>Hábilis Workspace</title><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><style>
 *{box-sizing:border-box}body{font-family:'Segoe UI',system-ui,sans-serif;margin:0;background:#F2F4F6;color:#2B2E34}
 header{background:linear-gradient(90deg,#0F2A44,#1FA38A);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 h1{font-size:24px;margin:0}h2{color:#0F2A44}h3{color:#0F2A44}.sig{opacity:.92;font-size:13px}.logo{font-weight:800;letter-spacing:.5px}
@@ -24,12 +24,12 @@ label{font-weight:600;font-size:14px}.badge{display:inline-block;background:#e6f
 .big{font-size:34px;color:#0F2A44;font-weight:800}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 @media print{nav,header,.subnav,button{display:none}}
 </style></head><body>
-<header><div><h1><span class="logo">HÁBILIS</span> Workspace</h1><div class="sig">Competência que sustenta resultados · Desenvolvimento humano &amp; governança organizacional</div></div><div id="who"></div></header>
+<header><div><h1><span class="logo">HÁBILIS</span> Workspace</h1><div class="sig">Competência que sustenta resultados · Desenvolvimento humano &amp; governança organizacional</div><div class="sig"><strong>Versão 28/12/2026 — lote completo</strong> (Treinamento · Acessos · Financeiro · Planejamento · Mensageria)</div></div><div id="who"></div></header>
 <section id="auth"><main><div class="card" style="max-width:460px;margin:40px auto">
 <h2>Acesso</h2><p class="small">Primeiro acesso neste navegador: crie a conta da Administradora Geral. Senha guardada apenas como hash (PBKDF2) neste dispositivo — sem dados reais de clientes nesta fase.</p>
 <label>E-mail</label><input id="email" type="email" value="heliene.sanches@somoshabilis.com.br">
 <label>Senha</label><input id="pass" type="password" autocomplete="current-password">
-<button id="login" style="width:100%">Entrar / criar conta</button><p id="msg" class="small"></p></div></main></section>
+<button id="login" style="width:100%">Entrar / criar conta</button><p id="msg" class="small"></p><p class="small" style="text-align:center;margin-top:14px"><strong>Versão 28/12/2026 — lote completo</strong><br>Treinamento · Acessos · Financeiro · Planejamento · Mensageria</p></div></main></section>
 <section id="app" class="hidden"><nav id="nav"></nav><main id="view"></main></section>
 <script>
 const $=s=>document.querySelector(s),store=(k,v)=>v===undefined?JSON.parse(localStorage.getItem(k)||'null'):localStorage.setItem(k,JSON.stringify(v));
@@ -54,6 +54,9 @@ for(const k in d)if(!db[k])db[k]=d[k];
 // migração de versões anteriores
 db.empresas.forEach(e=>{e.pessoas=e.pessoas||[];e.status=e.status==='Ativa'?'Em trabalho':e.status});
 db.leads.forEach(l=>{l.pilares=l.pilares||(l.pilar?[l.pilar]:[]);if(!db.fases.includes(l.etapa))l.etapa=db.fases[0]});
+db.liderancas.forEach(l=>{l.auto=l.auto||{};l.lider=l.lider||{};l.acoes=l.acoes||[];l.revisoes=l.revisoes||[];l.respondeu=l.respondeu||'Não'});
+db.planos.forEach(p=>{p.acoes=p.acoes||[];p.fase=p.fase||'Plan';p.eficacia=p.eficacia||'Não avaliada'});
+db.modulos.forEach(m=>{['materiais','aulas','exercicios','avaliacoes','foruns','notas'].forEach(k=>m[k]=m[k]||[])});
 save()}
 const save=()=>store('habilis-db',db);seed();
 let cur='Dashboard',pdiTab='Visão geral',pdiSel=0,modSel=0,planNivel='Todos';
@@ -376,7 +379,7 @@ function rMsg(v){v.innerHTML=`<h2>Mensageria</h2>
 <label>Destinatários</label><select id="msgdest" onchange="document.getElementById('msgalvo').style.display=this.value==='Todos'?'none':'block'">
 <option>Todos</option><option>Uma empresa</option><option>Um usuário</option></select>
 <div id="msgalvo" style="display:none"><label>Empresa ou usuário</label>
-<input id="msgalvo" list="alvos" placeholder="Nome da empresa ou do usuário">
+<input id="msgalvoInput" list="alvos" placeholder="Nome da empresa ou do usuário">
 <datalist id="alvos">${db.empresas.map(e=>`<option value="${esc(e.nome)}">`).join('')}${db.usuarios.map(u=>`<option value="${esc(u.nome)}">`).join('')}</datalist></div>
 <label>Título</label><input id="msgtit">
 <label>Texto (formatável)</label>
@@ -399,7 +402,7 @@ ${m.img?`<img src="${esc(m.img)}" alt="" style="max-width:100%;border-radius:8px
 <button class="smallbtn danger" onclick="db.mensagens.splice(${i},1);re()">Excluir</button></div></div>`).join('')||'<p class="small">Nenhuma mensagem.</p>'}
 </div>`}
 window.addMsg=()=>{const html=$('#msgtexto').innerHTML.trim();if(!val('msgtit')&&!html)return;
-db.mensagens.unshift({id:Date.now(),destino:val('msgdest'),alvo:val('msgalvo'),titulo:val('msgtit'),html,link:val('msglink'),img:val('msgimg'),lida:false,
+db.mensagens.unshift({id:Date.now(),destino:val('msgdest'),alvo:val('msgalvoInput'),titulo:val('msgtit'),html,link:val('msglink'),img:val('msgimg'),lida:false,
 data:new Date().toLocaleString('pt-BR',{timeZone:'America/Fortaleza'})});re()};
 
 if(sessionStorage.getItem('habilis-session'))show(sessionStorage.getItem('habilis-session'));
