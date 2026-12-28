@@ -43,7 +43,7 @@ window.tab=(t,btn)=>{document.querySelectorAll('nav button').forEach(b=>b.classL
 const v=$('#view');
 if(t==='Dashboard')v.innerHTML=`<h2>Dashboard</h2><div class="grid">
 ${[['Empresas',db.empresas.length],['Oportunidades',db.leads.length],['PDIs ativos',db.pdi.filter(x=>x.status!=='Concluído').length],['Ações PDSA',db.pdsa.length]].map(x=>`<div class="card"><div class="small">${x[0]}</div><strong style="font-size:32px;color:#0F2A44">${x[1]}</strong></div>`).join('')}
-</div><div class="card"><strong>Funil:</strong> descoberta → conversa acolhida → qualificação → <a href="https://questionario.somoshabilis.com.br">questionário</a> → diagnóstico → proposta aprovada → contrato.</div>`;
+</div>`;
 if(t==='Empresas')v.innerHTML=`<h2>Empresas · Ficha 360°</h2>
 <div class="card"><h3>Nova empresa</h3><label>Nome</label><input id="en"><label>Segmento</label><input id="es">
 <label>Porte</label><select id="ep"><option>Até 10</option><option>11 a 50</option><option>51 a 200</option><option>201 a 1000</option><option>Mais de 1000</option></select>
