@@ -2,106 +2,405 @@
 <title>Hábilis Workspace</title><style>
 *{box-sizing:border-box}body{font-family:'Segoe UI',system-ui,sans-serif;margin:0;background:#F2F4F6;color:#2B2E34}
 header{background:linear-gradient(90deg,#0F2A44,#1FA38A);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-h1{font-size:24px;margin:0}h2{color:#0F2A44}.sig{opacity:.9;font-size:13px}
-nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 24px;background:#fff;border-bottom:1px solid #dde3e8}
+h1{font-size:24px;margin:0}h2{color:#0F2A44}h3{color:#0F2A44}.sig{opacity:.92;font-size:13px}.logo{font-weight:800;letter-spacing:.5px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 24px;background:#fff;border-bottom:1px solid #dde3e8;position:sticky;top:0;z-index:5}
 nav button,button{background:#0F2A44;color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:600}
-nav button.on{background:#1FA38A}main{max-width:1100px;margin:auto;padding:20px}
+button.alt{background:#e6f4f1;color:#0F2A44}button.danger{background:#b3261e}button.smallbtn{padding:6px 10px;font-size:13px}
+nav button.on{background:#1FA38A}main{max-width:1240px;margin:auto;padding:20px}
 .card{background:#fff;border-radius:12px;padding:18px;margin:12px 0;box-shadow:0 1px 4px #0001}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-input,select,textarea{width:100%;padding:10px;border:1px solid #cfd8de;border-radius:8px;margin:4px 0 10px}
-label{font-weight:600;font-size:14px}.badge{display:inline-block;background:#e6f4f1;color:#0b6b58;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700}
-.small{font-size:13px;color:#5a6570}.hidden{display:none}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #eee;text-align:left}
-.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.subnav button{background:#e6f4f1;color:#0F2A44}.subnav button.on{background:#1FA38A;color:#fff}.scale{display:flex;gap:6px}.scale label{border:1px solid #cfd8de;border-radius:8px;padding:6px 10px;cursor:pointer}.scale input{width:auto}.bar{height:10px;background:#e8edf0;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0F2A44,#1FA38A)}@media print{nav,header,.subnav,button{display:none}}</style></head><body>
-<header><div><h1>Hábilis Workspace</h1><div class="sig">Competência que sustenta resultados · Desenvolvimento humano &amp; governança organizacional</div></div><div id="who"></div></header>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cfd8de;border-radius:8px;margin:4px 0 10px;font:inherit}
+label{font-weight:600;font-size:14px}.badge{display:inline-block;background:#e6f4f1;color:#0b6b58;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700;margin:2px}
+.badge.warn{background:#fff3cd;color:#7a5b00}.badge.bad{background:#fde8e8;color:#8c1d18}
+.small{font-size:13px;color:#5a6570}.hidden{display:none}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.subnav button{background:#e6f4f1;color:#0F2A44}.subnav button.on{background:#1FA38A;color:#fff}
+.scale{display:flex;gap:6px;flex-wrap:wrap}.scale label{border:1px solid #cfd8de;border-radius:8px;padding:6px 10px;cursor:pointer}.scale input{width:auto}
+.bar{height:12px;background:#e8edf0;border-radius:6px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0F2A44,#1FA38A)}
+.kanban{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px}.col{min-width:250px;flex:1;background:#e9eef1;border-radius:12px;padding:10px}.col h3{margin:4px 0 10px}
+.kcard{background:#fff;border-radius:10px;padding:12px;margin:10px 0;box-shadow:0 1px 3px #0002;cursor:grab}
+.checks{display:flex;gap:10px;flex-wrap:wrap}.checks label{font-weight:500}.checks input{width:auto}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{background:#fff;border-radius:8px;min-height:92px;padding:8px;font-size:12px}.day b{color:#0F2A44}
+.rich{border:1px solid #cfd8de;border-radius:8px;padding:12px;min-height:110px;background:#fff;margin:4px 0 10px}
+.big{font-size:34px;color:#0F2A44;font-weight:800}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media print{nav,header,.subnav,button{display:none}}
+</style></head><body>
+<header><div><h1><span class="logo">HÁBILIS</span> Workspace</h1><div class="sig">Competência que sustenta resultados · Desenvolvimento humano &amp; governança organizacional</div></div><div id="who"></div></header>
 <section id="auth"><main><div class="card" style="max-width:460px;margin:40px auto">
-<h2>Acesso</h2><p class="small">Primeiro acesso neste navegador: crie a conta da Administradora Geral. A senha é guardada apenas como hash (PBKDF2) neste dispositivo — MVP sem servidor e sem dados reais de clientes.</p>
+<h2>Acesso</h2><p class="small">Primeiro acesso neste navegador: crie a conta da Administradora Geral. Senha guardada apenas como hash (PBKDF2) neste dispositivo — sem dados reais de clientes nesta fase.</p>
 <label>E-mail</label><input id="email" type="email" value="heliene.sanches@somoshabilis.com.br">
 <label>Senha</label><input id="pass" type="password" autocomplete="current-password">
 <button id="login" style="width:100%">Entrar / criar conta</button><p id="msg" class="small"></p></div></main></section>
 <section id="app" class="hidden"><nav id="nav"></nav><main id="view"></main></section>
 <script>
-const $=s=>document.querySelector(s), store=(k,v)=>v===undefined?JSON.parse(localStorage.getItem(k)||'null'):localStorage.setItem(k,JSON.stringify(v));
-let db=store('habilis-db')||{empresas:[{id:1,nome:'Empresa exemplo (sintética)',segmento:'Serviços',porte:'11 a 50',status:'Ativa',contato:'—',mv:'A preencher',plan:'A preencher'}],
-leads:[{id:1,empresa:'Lead exemplo (sintético)',origem:'Questionário',pilar:'Diagnóstico organizacional',etapa:'Qualificação',prox:'Conversa de descoberta'}],
-pdi:[{id:1,pessoa:'Liderança exemplo',competencia:'Gestão de pessoas',meta:'Rotina de feedback mensal',evidencia:'',status:'Em andamento'}],
-pdsa:[{id:1,acao:'Ação exemplo',fase:'Plan',responsavel:'—',prazo:'',evidencia:'',eficacia:'Não avaliada'}]};
-const save=()=>store('habilis-db',db), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=s=>document.querySelector(s),store=(k,v)=>v===undefined?JSON.parse(localStorage.getItem(k)||'null'):localStorage.setItem(k,JSON.stringify(v));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PILARES=['Governança organizacional','Desempenho e melhoria contínua','Desenvolvimento de lideranças','Diagnóstico organizacional','Educação corporativa aplicada'];
+const COMPS=['Comunicação assertiva','Escuta ativa','Controle emocional','Posicionamento','Segurança nas decisões','Gestão de conflitos','Feedback','Cobranças e conversas difíceis','Organização e planejamento','Delegação','Acompanhamento da equipe','Desenvolvimento de pessoas','Análise de dados e indicadores','Tomada de decisão','Visão sistêmica','Melhoria contínua','Gestão do tempo e prioridades','Relacionamento interpessoal','Adaptabilidade','Protagonismo e iniciativa','Responsabilidade e compromisso','Aprendizagem contínua'];
+const DIMS=[['Comunicação e posicionamento',[0,1,2,3,4,5,6,7]],['Liderança de pessoas',[9,10,11,17]],['Gestão e resultados',[8,12,13,14,15,16]],['Desenvolvimento pessoal',[18,19,20,21]]];
+let db=store('habilis-db')||{};
+function seed(){const d={
+empresas:[{id:1,nome:'Empresa exemplo (sintética)',segmento:'Serviços',porte:'11 a 50',status:'Em trabalho',cnpj:'',cidade:'São Luís/MA',contato:'—',email:'',telefone:'',site:'',mv:'A preencher',plan:'A preencher',obs:'',pessoas:[{id:11,nome:'Pessoa exemplo',cargo:'Gestão',email:'',perfil:'Cliente',acessos:['Portal do Cliente','Treinamentos']}]}],
+fases:['Captação','Qualificação','Diagnóstico','Proposta','Negociação','Contrato','Perdida'],
+leads:[{id:1,empresa:'Lead exemplo (sintético)',origem:'Questionário',pilares:['Diagnóstico organizacional'],etapa:'Captação',prox:'Conversa de descoberta',responsavel:'Heliene',valor:''}],
+liderancas:[{id:1,nome:'Liderança exemplo (sintética)',empresa:'Empresa exemplo (sintética)',cargo:'Coordenação',area:'Operações',respondeu:'Sim',dataResposta:'',auto:{0:4,1:3,2:3,3:2,4:3,5:2,6:2,7:2,8:4,9:3,10:3,11:3,12:2,13:3,14:2,15:3,16:2,17:4,18:3,19:4,20:5,21:4},lider:{},obsLider:'',acoes:[],revisoes:[],devolutiva:''}],
+planos:[{id:1,nome:'Plano exemplo (sintético)',empresa:'Empresa exemplo (sintética)',objetivo:'Melhorar rotina de acompanhamento',responsavel:'Heliene',prazoAnalise:'',fase:'Plan',evidencia:'',anexo:'',eficacia:'Não avaliada',acoes:[{id:11,what:'Criar rotina semanal',why:'Dar visibilidade',where:'Operação',when:'',who:'Responsável exemplo',how:'Reunião curta + registro',howmuch:'Sem custo direto',fase:'Plan',evidencia:'',eficacia:'Não avaliada'}]}],
+modulos:[{id:1,titulo:'Módulo exemplo',descricao:'Universidade digital Hábilis',materiais:[],aulas:[],exercicios:[],avaliacoes:[],foruns:[],notas:[]}],
+usuarios:[{id:1,nome:'Heliene Sanches Alvarenga',email:'heliene.sanches@somoshabilis.com.br',perfil:'Administradora Geral',empresa:'Hábilis',status:'Ativo'}],
+perfis:['Administradora Geral','Equipe Hábilis','Cliente','Liderança em desenvolvimento','Aluno'],
+financeiro:[{id:1,empresa:'Empresa exemplo (sintética)',descricao:'Faturamento exemplo',valor:0,vencimento:'',status:'Pendente'}],
+planejamento:[{id:1,nivel:'Estratégico',titulo:'Posicionamento da marca 2027',data:'',responsavel:'Heliene',status:'Em andamento'}],
+mensagens:[]};
+for(const k in d)if(!db[k])db[k]=d[k];
+// migração de versões anteriores
+db.empresas.forEach(e=>{e.pessoas=e.pessoas||[];e.status=e.status==='Ativa'?'Em trabalho':e.status});
+db.leads.forEach(l=>{l.pilares=l.pilares||(l.pilar?[l.pilar]:[]);if(!db.fases.includes(l.etapa))l.etapa=db.fases[0]});
+save()}
+const save=()=>store('habilis-db',db);seed();
+let cur='Dashboard',pdiTab='Visão geral',pdiSel=0,modSel=0,planNivel='Todos';
 async function hash(p,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);
 const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:120000,hash:'SHA-256'},k,256);
 return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 $('#login').onclick=async()=>{const e=$('#email').value.trim().toLowerCase(),p=$('#pass').value;
 if(!e||p.length<8){$('#msg').textContent='Use e-mail válido e senha de 8+ caracteres.';return}
 let u=store('habilis-user'),h=await hash(p,e);
-if(!u){store('habilis-user',{email:e,hash:h,role:'Super Admin'});u=store('habilis-user')}
+if(!u){store('habilis-user',{email:e,hash:h,role:'Administradora Geral'});u=store('habilis-user')}
 if(u.email!==e||u.hash!==h){$('#msg').textContent='Credenciais não conferem neste dispositivo.';return}
 sessionStorage.setItem('habilis-session',e);show(e)};
 function show(e){$('#auth').classList.add('hidden');$('#app').classList.remove('hidden');
-$('#who').innerHTML=esc(e)+' · Super Admin <button onclick="sessionStorage.clear();location.reload()">Sair</button>';
-const tabs=['Dashboard','Empresas','Comercial','PDI','PDSA Vivo'];
-$('#nav').innerHTML=tabs.map((t,i)=>`<button class="${i?'':'on'}" onclick="tab('${t}',this)">${t}</button>`).join('');tab('Dashboard')}
-window.tab=(t,btn)=>{document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn?.classList.add('on');
-const v=$('#view');
-if(t==='Dashboard')v.innerHTML=`<h2>Dashboard</h2><div class="grid">
-${[['Empresas',db.empresas.length],['Oportunidades',db.leads.length],['PDIs ativos',db.pdi.filter(x=>x.status!=='Concluído').length],['Ações PDSA',db.pdsa.length]].map(x=>`<div class="card"><div class="small">${x[0]}</div><strong style="font-size:32px;color:#0F2A44">${x[1]}</strong></div>`).join('')}
-</div>`;
-if(t==='Empresas')v.innerHTML=`<h2>Empresas · Ficha 360°</h2>
-<div class="card"><h3>Nova empresa</h3><label>Nome</label><input id="en"><label>Segmento</label><input id="es">
+$('#who').innerHTML=esc(e)+' · Administradora Geral <button onclick="sessionStorage.clear();location.reload()">Sair</button>';
+const tabs=['Dashboard','Empresas','Comercial','PDI','PDSA Vivo','Treinamento','Acessos','Financeiro','Planejamento','Mensageria'];
+$('#nav').innerHTML=tabs.map(t=>`<button data-t="${t}" onclick="tab('${t}')">${t}</button>`).join('');tab('Dashboard')}
+const val=id=>document.getElementById(id)?.value.trim()||'';
+const money=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+window.tab=t=>{cur=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+({Dashboard:rDash,Empresas:rEmpresas,Comercial:rComercial,PDI:rPDI,'PDSA Vivo':rPDSA,Treinamento:rTreino,Acessos:rAcessos,Financeiro:rFin,Planejamento:rPlan,Mensageria:rMsg}[t])($('#view'))};
+const re=()=>{save();tab(cur)};
+
+/* ---------- DASHBOARD ---------- */
+function rDash(v){const trab=db.empresas.filter(e=>e.status==='Em trabalho');
+const seg={};trab.forEach(e=>seg[e.segmento||'Sem segmento']=(seg[e.segmento||'Sem segmento']||0)+1);
+const max=Math.max(1,...Object.values(seg));
+const ativas=db.leads.filter(l=>!['Perdida','Contrato'].includes(l.etapa)).length;
+const capt=db.leads.filter(l=>l.etapa==='Captação').length,perd=db.leads.filter(l=>l.etapa==='Perdida').length;
+const acoes=db.planos.reduce((a,p)=>a+(p.acoes||[]).length,0);
+v.innerHTML=`<h2>Dashboard</h2><div class="grid">
+<div class="card"><div class="small">Empresas em trabalho</div><div class="big">${trab.length}</div><p class="small">${db.empresas.length} cadastradas no total</p></div>
+<div class="card"><div class="small">Comercial — oportunidades ativas</div><div class="big">${ativas}</div><p class="small">Captação: <strong>${capt}</strong> · Perdidas: <strong>${perd}</strong></p></div>
+<div class="card"><div class="small">Lideranças em desenvolvimento</div><div class="big">${db.liderancas.length}</div><p class="small">${db.liderancas.filter(l=>l.respondeu==='Sim').length} responderam ao questionário</p></div>
+<div class="card"><div class="small">Planos PDSA</div><div class="big">${db.planos.length}</div><p class="small">${acoes} ações no total</p></div></div>
+<div class="grid2"><div class="card"><h3>Empresas por segmento</h3>
+${Object.entries(seg).map(([s,n])=>`<p><strong>${esc(s)}</strong> <span class="badge">${n}</span></p><div class="bar"><i style="width:${n/max*100}%"></i></div>`).join('')||'<p class="small">Nenhuma empresa em trabalho.</p>'}</div>
+<div class="card"><h3>Planos PDSA — fase de cada plano</h3>
+${db.planos.map(p=>`<p><strong>${esc(p.nome)}</strong> <span class="badge">${esc(p.fase)}</span><br><span class="small">${esc(p.empresa)} · ${(p.acoes||[]).length} ações · análise: ${esc(p.prazoAnalise||'—')}</span></p>`).join('')||'<p class="small">Nenhum plano.</p>'}</div></div>`}
+
+/* ---------- EMPRESAS ---------- */
+function rEmpresas(v){v.innerHTML=`<h2>Empresas · Ficha 360°</h2>
+<div class="card"><h3>Nova empresa</h3><div class="grid2"><div>
+<label>Nome</label><input id="en"><label>Segmento</label><input id="es" placeholder="Ex.: Saúde, Serviços, Indústria">
 <label>Porte</label><select id="ep"><option>Até 10</option><option>11 a 50</option><option>51 a 200</option><option>201 a 1000</option><option>Mais de 1000</option></select>
-<button onclick="addEmpresa()">Cadastrar</button></div>`+db.empresas.map(e=>`<div class="card"><strong>${esc(e.nome)}</strong> <span class="badge">${esc(e.status)}</span>
-<p class="small">${esc(e.segmento)} · ${esc(e.porte)} · Contato: ${esc(e.contato)}</p>
-<p><strong>Missão/visão/valores:</strong> ${esc(e.mv)}<br><strong>Planejamento:</strong> ${esc(e.plan)}</p></div>`).join('');
-if(t==='Comercial')v.innerHTML=`<h2>Inteligência comercial</h2><div class="card"><h3>Nova oportunidade</h3>
+<label>Status</label><select id="est"><option>Em trabalho</option><option>Prospect</option><option>Pausada</option><option>Encerrada</option></select></div><div>
+<label>CNPJ</label><input id="ecnpj"><label>Cidade/UF</label><input id="ecid">
+<label>Contato principal</label><input id="eco"><label>E-mail</label><input id="eemail" type="email">
+<label>Telefone/WhatsApp</label><input id="etel"><label>Site</label><input id="esite"></div></div>
+<label>Missão, visão e valores</label><textarea id="emv"></textarea>
+<label>Planejamento / contexto</label><textarea id="eplan"></textarea>
+<label>Observações</label><textarea id="eobs"></textarea>
+<button onclick="addEmpresa()">Cadastrar empresa</button></div>`
++db.empresas.map((e,i)=>`<div class="card"><strong style="font-size:18px">${esc(e.nome)}</strong> <span class="badge">${esc(e.status)}</span>
+<p class="small">${esc(e.segmento)} · ${esc(e.porte)} · ${esc(e.cidade||'')} ${e.cnpj?'· CNPJ '+esc(e.cnpj):''}<br>
+Contato: ${esc(e.contato||'—')} ${e.email?'· '+esc(e.email):''} ${e.telefone?'· '+esc(e.telefone):''} ${e.site?'· '+esc(e.site):''}</p>
+<p><strong>Missão/visão/valores:</strong> ${esc(e.mv||'—')}<br><strong>Planejamento:</strong> ${esc(e.plan||'—')}<br><strong>Observações:</strong> ${esc(e.obs||'—')}</p>
+<label>Status</label><select onchange="db.empresas[${i}].status=this.value;re()">${['Em trabalho','Prospect','Pausada','Encerrada'].map(s=>`<option ${s===e.status?'selected':''}>${s}</option>`).join('')}</select>
+<h3>Pessoas associadas</h3><p class="small">Terão acessos personalizados no Portal do Cliente (treinamentos, CRM e demais módulos liberados).</p>
+${(e.pessoas||[]).map((p,j)=>`<p><strong>${esc(p.nome)}</strong> — ${esc(p.cargo||'')} ${p.email?'· '+esc(p.email):''} <span class="badge">${esc(p.perfil||'Cliente')}</span><br>${(p.acessos||[]).map(a=>`<span class="badge">${esc(a)}</span>`).join('')}
+<button class="smallbtn danger" onclick="db.empresas[${i}].pessoas.splice(${j},1);re()">Remover</button></p>`).join('')||'<p class="small">Nenhuma pessoa cadastrada.</p>'}
+<div class="grid2"><div><label>Nome da pessoa</label><input id="pn${i}"><label>Cargo</label><input id="pc${i}">
+<label>E-mail</label><input id="pe${i}" type="email"><label>Perfil</label><select id="pp${i}">${db.perfis.map(p=>`<option>${esc(p)}</option>`).join('')}</select></div>
+<div><label>Acessos no Portal do Cliente</label><div class="checks">${['Portal do Cliente','Treinamentos','CRM','PDI','PDSA','Financeiro','Mensageria'].map(a=>`<label><input type="checkbox" class="pa${i}" value="${a}"> ${a}</label>`).join('')}</div></div></div>
+<button onclick="addPessoa(${i})">Cadastrar pessoa</button></div>`).join('')}
+window.addEmpresa=()=>{if(!val('en'))return;db.empresas.push({id:Date.now(),nome:val('en'),segmento:val('es'),porte:val('ep'),status:val('est'),cnpj:val('ecnpj'),cidade:val('ecid'),contato:val('eco'),email:val('eemail'),telefone:val('etel'),site:val('esite'),mv:val('emv'),plan:val('eplan'),obs:val('eobs'),pessoas:[]});re()};
+window.addPessoa=i=>{if(!val('pn'+i))return;db.empresas[i].pessoas.push({id:Date.now(),nome:val('pn'+i),cargo:val('pc'+i),email:val('pe'+i),perfil:val('pp'+i),acessos:[...document.querySelectorAll('.pa'+i+':checked')].map(x=>x.value)});re()};
+
+/* ---------- COMERCIAL (KANBAN) ---------- */
+function rComercial(v){v.innerHTML=`<h2>Comercial · Kanban</h2>
+<div class="card"><h3>Nova oportunidade</h3><div class="grid2"><div>
 <label>Empresa</label><input id="le"><label>Origem</label><select id="lo"><option>Questionário</option><option>WhatsApp</option><option>Instagram</option><option>Site</option><option>Indicação</option></select>
-<label>Pilar</label><select id="lp"><option>Governança organizacional</option><option>Desempenho e melhoria contínua</option><option>Desenvolvimento de lideranças</option><option>Diagnóstico organizacional</option><option>Educação corporativa aplicada</option></select>
-<button onclick="addLead()">Registrar</button><p class="small">Precificação híbrida aguarda tabela aprovada — nenhum valor é inventado. Proposta só com aprovação da Administradora Geral.</p></div>
-<div class="card"><table><tr><th>Empresa</th><th>Origem</th><th>Pilar</th><th>Etapa</th><th>Próxima ação</th></tr>
-${db.leads.map(l=>`<tr><td>${esc(l.empresa)}</td><td>${esc(l.origem)}</td><td>${esc(l.pilar)}</td><td><span class="badge">${esc(l.etapa)}</span></td><td>${esc(l.prox)}</td></tr>`).join('')}</table></div>`;
-if(t==='PDI')renderPDI(v);
-if(t==='PDSA Vivo')v.innerHTML=`<h2>PDSA Vivo</h2><p class="small">Cada ação mostra a fase; evidência é pedida quando pertinente e a eficácia é registrada antes de fechar o ciclo.</p>
-<div class="card"><h3>Nova ação</h3><label>Ação</label><input id="pa"><label>Responsável</label><input id="pr"><label>Prazo</label><input id="pz" type="date">
-<button onclick="addPdsa()">Criar ação</button></div>`+db.pdsa.map((x,i)=>`<div class="card"><strong>${esc(x.acao)}</strong>
-<label>Fase do ciclo</label><select onchange="db.pdsa[${i}].fase=this.value;save()">${['Plan','Do','Study','Act','Concluído'].map(f=>`<option ${f===x.fase?'selected':''}>${f}</option>`).join('')}</select>
-<p class="small">Responsável: ${esc(x.responsavel)} · Prazo: ${esc(x.prazo||'—')}</p>
-<label>Evidência (quando pertinente)</label><textarea onchange="db.pdsa[${i}].evidencia=this.value;save()">${esc(x.evidencia)}</textarea>
-<label>A ação foi eficaz?</label><select onchange="db.pdsa[${i}].eficacia=this.value;save()">${['Não avaliada','Sim','Parcialmente','Não'].map(f=>`<option ${f===x.eficacia?'selected':''}>${f}</option>`).join('')}</select></div>`).join('')};
+<label>Responsável</label><input id="lr" value="Heliene"><label>Próxima ação</label><input id="lprox"></div>
+<div><label>Pilares de interesse (um ou mais)</label><div class="checks">${PILARES.map(p=>`<label><input type="checkbox" class="lpilar" value="${p}"> ${p}</label>`).join('')}</div>
+<label>Fase inicial</label><select id="lfase">${db.fases.map(f=>`<option>${esc(f)}</option>`).join('')}</select></div></div>
+<button onclick="addLead()">Registrar oportunidade</button>
+<p class="small">Precificação híbrida aguarda tabela aprovada — nenhum valor é inventado. Proposta só com aprovação da Administradora Geral.</p></div>
+<div class="card"><h3>Fases do funil (editáveis)</h3>
+${db.fases.map((f,i)=>`<div class="row"><input style="max-width:280px" value="${esc(f)}" onchange="renFase(${i},this.value)">
+<button class="smallbtn danger" onclick="delFase(${i})">Excluir fase</button></div>`).join('')}
+<div class="row"><input id="novafase" style="max-width:280px" placeholder="Nova fase"><button class="alt" onclick="addFase()">Adicionar fase</button></div></div>
+<div class="kanban">${db.fases.map(f=>`<div class="col" ondragover="event.preventDefault()" ondrop="dropLead(event,'${esc(f)}')">
+<h3>${esc(f)} <span class="badge">${db.leads.filter(l=>l.etapa===f).length}</span></h3>
+${db.leads.map((l,i)=>l.etapa!==f?'':`<div class="kcard" draggable="true" ondragstart="event.dataTransfer.setData('text','${i}')">
+<strong>${esc(l.empresa)}</strong><p class="small">Origem: ${esc(l.origem)} · Resp.: ${esc(l.responsavel||'—')}<br>Próxima: ${esc(l.prox||'—')}</p>
+${(l.pilares||[]).map(p=>`<span class="badge">${esc(p)}</span>`).join('')}
+<label>Mover para</label><select onchange="db.leads[${i}].etapa=this.value;re()">${db.fases.map(x=>`<option ${x===l.etapa?'selected':''}>${esc(x)}</option>`).join('')}</select>
+<button class="smallbtn danger" onclick="if(confirm('Excluir oportunidade?')){db.leads.splice(${i},1);re()}">Excluir</button></div>`).join('')}
+</div>`).join('')}</div>`}
+window.addLead=()=>{if(!val('le'))return;db.leads.push({id:Date.now(),empresa:val('le'),origem:val('lo'),pilares:[...document.querySelectorAll('.lpilar:checked')].map(x=>x.value),etapa:val('lfase'),prox:val('lprox'),responsavel:val('lr')});re()};
+window.addFase=()=>{const f=val('novafase');if(f&&!db.fases.includes(f)){db.fases.push(f);re()}};
+window.renFase=(i,n)=>{n=n.trim();if(!n)return;const old=db.fases[i];db.fases[i]=n;db.leads.forEach(l=>{if(l.etapa===old)l.etapa=n});re()};
+window.delFase=i=>{if(db.fases.length<2)return;const f=db.fases[i];db.fases.splice(i,1);db.leads.forEach(l=>{if(l.etapa===f)l.etapa=db.fases[0]});re()};
+window.dropLead=(ev,f)=>{const i=+ev.dataTransfer.getData('text');if(db.leads[i]){db.leads[i].etapa=f;re()}};
 
-const COMPS=['Visão estratégica','Tomada de decisão','Planejamento e organização','Gestão de prioridades','Comunicação','Escuta ativa','Feedback','Gestão de conflitos','Desenvolvimento de pessoas','Delegação','Gestão de desempenho','Orientação para resultados','Gestão de processos','Melhoria contínua','Gestão de indicadores','Trabalho em equipe','Colaboração entre áreas','Adaptabilidade','Inovação','Ética e governança','Gestão do tempo','Inteligência emocional'];
-let pdiTab='Questionário';
-function pdiData(){if(!db.pdiFull)db.pdiFull={participante:'Liderança exemplo (sintética)',cargo:'Coordenação',area:'Operações',gestor:'Gestor exemplo',respostas:{},comentario:'',acoes:{},devolutiva:''};return db.pdiFull}
-function pdiScores(){const d=pdiData();return COMPS.map((c,i)=>({c,v:+d.respostas[i]||0})).filter(x=>x.v)}
-window.renderPDI=v=>{const d=pdiData(),sc=pdiScores(),media=sc.length?(sc.reduce((a,x)=>a+x.v,0)/sc.length):0;
-let h=`<h2>PDI | Desenvolvimento de Lideranças</h2><p class="small">Questionário e painel de desenvolvimento — dados sintéticos, salvos neste navegador.</p>
-<div class="subnav">${['Questionário','Painel','Plano de Desenvolvimento','Devolutiva'].map(t=>`<button class="${t===pdiTab?'on':''}" onclick="pdiTab='${t}';tab('PDI')">${t}</button>`).join('')}</div>`;
-if(pdiTab==='Questionário'){h+=`<div class="card"><h3>Identificação</h3>
-<label>Participante</label><input value="${esc(d.participante)}" onchange="pdiData().participante=this.value;save()">
-<label>Cargo</label><input value="${esc(d.cargo)}" onchange="pdiData().cargo=this.value;save()">
-<label>Área</label><input value="${esc(d.area)}" onchange="pdiData().area=this.value;save()">
-<label>Gestor(a)</label><input value="${esc(d.gestor)}" onchange="pdiData().gestor=this.value;save()">
-<p class="small">Avalie cada competência de 1 (em desenvolvimento) a 5 (referência). Respondidas: <strong>${sc.length}/22</strong></p></div>`;
-h+=COMPS.map((c,i)=>`<div class="card"><strong>${i+1}. ${c}</strong><div class="scale" style="margin-top:8px">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="q${i}" ${+d.respostas[i]===n?'checked':''} onchange="pdiData().respostas[${i}]=${n};save();tab('PDI')"> ${n}</label>`).join('')}</div></div>`).join('');
-h+=`<div class="card"><label>Comentários / contexto</label><textarea onchange="pdiData().comentario=this.value;save()">${esc(d.comentario)}</textarea>
-<button onclick="pdiTab='Painel';tab('PDI')">Enviar e ver painel</button></div>`}
-if(pdiTab==='Painel'){const sorted=[...sc].sort((a,b)=>a.v-b.v);
-h+=`<div class="grid"><div class="card"><div class="small">Participante</div><strong>${esc(d.participante)}</strong><p class="small">${esc(d.cargo)} · ${esc(d.area)}</p></div>
-<div class="card"><div class="small">Média geral</div><strong style="font-size:32px;color:#0F2A44">${media?media.toFixed(2):'—'}</strong><p class="small">${sc.length}/22 competências respondidas</p></div>
-<div class="card"><div class="small">Prioridades de desenvolvimento</div>${sorted.slice(0,5).map(x=>`<p>${esc(x.c)} <span class="badge">${x.v}/5</span></p>`).join('')||'<p>Responda o questionário.</p>'}</div></div>
-<div class="card"><h3>Resultado por competência</h3>${COMPS.map((c,i)=>{const v=+d.respostas[i]||0;return `<p><strong>${c}</strong> <span class="badge">${v?v+'/5':'sem resposta'}</span></p><div class="bar"><i style="width:${v*20}%"></i></div>`}).join('')}</div>`}
-if(pdiTab==='Plano de Desenvolvimento'){const pri=[...sc].sort((a,b)=>a.v-b.v).slice(0,5);
-h+=pri.length?pri.map(x=>{const a=d.acoes[x.c]||(d.acoes[x.c]={meta:'',acao:'',prazo:'',evidencia:'',status:'Não iniciado'});
-return `<div class="card"><strong>${esc(x.c)}</strong> <span class="badge">${x.v}/5</span>
-<label>Meta de desenvolvimento</label><input value="${esc(a.meta)}" onchange="pdiData().acoes['${x.c}'].meta=this.value;save()">
-<label>Ação prática</label><textarea onchange="pdiData().acoes['${x.c}'].acao=this.value;save()">${esc(a.acao)}</textarea>
-<label>Prazo</label><input type="date" value="${esc(a.prazo)}" onchange="pdiData().acoes['${x.c}'].prazo=this.value;save()">
-<label>Evidência</label><textarea onchange="pdiData().acoes['${x.c}'].evidencia=this.value;save()">${esc(a.evidencia)}</textarea>
-<label>Status</label><select onchange="pdiData().acoes['${x.c}'].status=this.value;save()">${['Não iniciado','Em andamento','Concluído'].map(s2=>`<option ${s2===a.status?'selected':''}>${s2}</option>`).join('')}</select></div>`}).join(''):'<div class="card">Responda o questionário para gerar as prioridades do plano.</div>'}
-if(pdiTab==='Devolutiva'){h+=`<div class="card"><h3>Devolutiva</h3><p class="small">Média geral: ${media?media.toFixed(2):'—'} · ${esc(d.participante)}</p>
-<label>Registro da conversa de devolutiva</label><textarea style="min-height:160px" onchange="pdiData().devolutiva=this.value;save()">${esc(d.devolutiva)}</textarea>
+/* ---------- PDI (painel administrativo fiel ao Cedro: só logo/cores Hábilis) ---------- */
+const avg=o=>{const vs=Object.values(o||{}).map(Number).filter(Boolean);return vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:0};
+function rPDI(v){const L=db.liderancas[pdiSel]||db.liderancas[0];
+let h=`<h2>PDI | Desenvolvimento de Lideranças</h2>
+<p class="small">O questionário do líder em desenvolvimento é um <strong>link separado</strong> (a gerar para envio); aqui você vê quem respondeu e o que foi respondido, faz a sua avaliação, cruza as visões e monta/gerencia o PDI, revisões e aditivos.</p>
+<div class="card"><label>Liderança em desenvolvimento</label>
+<select onchange="pdiSel=+this.value;tab('PDI')">${db.liderancas.map((l,i)=>`<option value="${i}" ${i===pdiSel?'selected':''}>${esc(l.nome)} — ${esc(l.empresa)} (${l.respondeu==='Sim'?'respondeu':'aguardando'})</option>`).join('')}</select>
+<div class="grid2"><div><label>Nome</label><input id="lnome"><label>Empresa</label><input id="lemp"></div>
+<div><label>Cargo</label><input id="lcargo"><label>Área</label><input id="larea"></div></div>
+<button onclick="addLider()">Cadastrar liderança</button></div>
+<div class="subnav">${['Visão geral','Avaliação da liderança','Visão cruzada 180','Autodiagnóstico','PDI'].map(t=>`<button class="${t===pdiTab?'on':''}" onclick="pdiTab='${t}';tab('PDI')">${t}</button>`).join('')}</div>`;
+if(!L){v.innerHTML=h+'<div class="card">Cadastre uma liderança.</div>';return}
+const ma=avg(L.auto),ml=avg(L.lider);
+if(pdiTab==='Visão geral'){h+=`<div class="grid">
+<div class="card"><div class="small">Lideranças em desenvolvimento</div><div class="big">${db.liderancas.length}</div></div>
+<div class="card"><div class="small">Responderam ao questionário</div><div class="big">${db.liderancas.filter(l=>l.respondeu==='Sim').length}</div></div>
+<div class="card"><div class="small">Média autoavaliação (${esc(L.nome)})</div><div class="big">${ma?ma.toFixed(2):'—'}</div></div>
+<div class="card"><div class="small">Média avaliação da liderança</div><div class="big">${ml?ml.toFixed(2):'—'}</div></div></div>
+<div class="card"><h3>Médias por dimensão (autoavaliação × liderança)</h3>
+${DIMS.map(([d,idx])=>{const a=idx.reduce((s,i)=>s+(+L.auto[i]||0),0)/idx.length,b=idx.reduce((s,i)=>s+(+L.lider[i]||0),0)/idx.length;
+return `<p><strong>${d}</strong> <span class="badge">auto ${a?a.toFixed(2):'—'}</span> <span class="badge">liderança ${b?b.toFixed(2):'—'}</span></p><div class="bar"><i style="width:${a*20}%"></i></div>`}).join('')}</div>
+<div class="card"><h3>Quem respondeu</h3><table><tr><th>Nome</th><th>Empresa</th><th>Status</th><th>Data</th></tr>
+${db.liderancas.map(l=>`<tr><td>${esc(l.nome)}</td><td>${esc(l.empresa)}</td><td><span class="badge ${l.respondeu==='Sim'?'':'warn'}">${l.respondeu==='Sim'?'Respondeu':'Aguardando'}</span></td><td>${esc(l.dataResposta||'—')}</td></tr>`).join('')}</table></div>`}
+if(pdiTab==='Avaliação da liderança'){h+=`<div class="card"><h3>Avaliação da liderança — ${esc(L.nome)}</h3>
+<p class="small">Avalie as 22 competências de 1 a 5.</p></div>`+
+COMPS.map((c,i)=>`<div class="card"><strong>${i+1}. ${c}</strong><div class="scale" style="margin-top:8px">
+${[1,2,3,4,5].map(n=>`<label><input type="radio" name="lid${i}" ${+L.lider[i]===n?'checked':''} onchange="db.liderancas[${pdiSel}].lider[${i}]=${n};save()"> ${n}</label>`).join('')}</div></div>`).join('')+
+`<div class="card"><label>Observações da liderança</label><textarea onchange="db.liderancas[${pdiSel}].obsLider=this.value;save()">${esc(L.obsLider||'')}</textarea>
+<button onclick="tab('PDI')">Salvar avaliação</button></div>`}
+if(pdiTab==='Visão cruzada 180'){h+=`<div class="card"><h3>Visão cruzada 180 — autoavaliação × liderança</h3>
+<table><tr><th>Competência</th><th>Auto</th><th>Liderança</th><th>Diferença</th></tr>
+${COMPS.map((c,i)=>{const a=+L.auto[i]||0,b=+L.lider[i]||0,g=(a&&b)?(b-a):null;
+return `<tr><td>${c}</td><td>${a||'—'}</td><td>${b||'—'}</td><td>${g===null?'—':`<span class="badge ${Math.abs(g)>=2?'bad':Math.abs(g)===1?'warn':''}">${g>0?'+':''}${g}</span>`}</td></tr>`}).join('')}</table>
+<p class="small">Diferença = liderança − autoavaliação. Gaps de 2+ pontos merecem conversa na devolutiva.</p></div>`}
+if(pdiTab==='Autodiagnóstico'){h+=`<div class="card"><h3>Autodiagnóstico — ${esc(L.nome)}</h3>
+<p class="small">${esc(L.cargo)} · ${esc(L.area)} · ${esc(L.empresa)} · Status: ${L.respondeu==='Sim'?'respondeu':'aguardando resposta'} ${L.dataResposta?'em '+esc(L.dataResposta):''}</p>
+<label>Registrar resposta recebida (link separado)</label>
+<select onchange="db.liderancas[${pdiSel}].respondeu=this.value;re()"><option ${L.respondeu==='Sim'?'selected':''}>Sim</option><option ${L.respondeu!=='Sim'?'selected':''}>Não</option></select></div>`+
+COMPS.map((c,i)=>`<div class="card"><strong>${i+1}. ${c}</strong> <span class="badge">${L.auto[i]?L.auto[i]+'/5':'sem resposta'}</span>
+<div class="bar" style="margin-top:8px"><i style="width:${(+L.auto[i]||0)*20}%"></i></div></div>`).join('')}
+if(pdiTab==='PDI'){const pri=COMPS.map((c,i)=>({c,i,a:+L.auto[i]||0,b:+L.lider[i]||0})).filter(x=>x.a||x.b)
+.sort((x,y)=>((x.a+x.b)/((x.a?1:0)+(x.b?1:0)))-((y.a+y.b)/((y.a?1:0)+(y.b?1:0)))).slice(0,5);
+h+=`<div class="card"><h3>PDI — ${esc(L.nome)}</h3>
+<p class="small">Prioridades pelo perfil identificado e áreas de desenvolvimento (menores médias cruzadas):</p>
+${pri.map(x=>`<span class="badge">${esc(x.c)}</span>`).join('')||'<p class="small">Aguardando avaliações.</p>'}
+<div class="grid2"><div><label>Competência / objetivo</label><input id="acomp"><label>Meta</label><input id="ameta"></div>
+<div><label>Ação de desenvolvimento</label><input id="aacao"><label>Responsável</label><input id="aresp"></div>
+<div><label>Prazo</label><input id="aprazo" type="date"><label>Indicador / evidência</label><input id="aev"></div></div>
+<button onclick="addAcaoPDI()">Adicionar ao PDI</button></div>`+
+(L.acoes||[]).map((a,j)=>`<div class="card"><strong>${esc(a.competencia)}</strong>
+<label>Meta</label><input value="${esc(a.meta)}" onchange="db.liderancas[${pdiSel}].acoes[${j}].meta=this.value;save()">
+<label>Ação</label><textarea onchange="db.liderancas[${pdiSel}].acoes[${j}].acao=this.value;save()">${esc(a.acao)}</textarea>
+<div class="grid2"><div><label>Responsável</label><input value="${esc(a.responsavel)}" onchange="db.liderancas[${pdiSel}].acoes[${j}].responsavel=this.value;save()">
+<label>Prazo</label><input type="date" value="${esc(a.prazo)}" onchange="db.liderancas[${pdiSel}].acoes[${j}].prazo=this.value;save()"></div>
+<div><label>Indicador / evidência</label><input value="${esc(a.evidencia)}" onchange="db.liderancas[${pdiSel}].acoes[${j}].evidencia=this.value;save()">
+<label>Status</label><select onchange="db.liderancas[${pdiSel}].acoes[${j}].status=this.value;save()">${['Não iniciado','Em andamento','Concluído'].map(s=>`<option ${s===a.status?'selected':''}>${s}</option>`).join('')}</select></div></div>
+<button class="smallbtn danger" onclick="db.liderancas[${pdiSel}].acoes.splice(${j},1);re()">Excluir ação</button></div>`).join('')+
+`<div class="card"><h3>Revisões e aditivos</h3>
+${(L.revisoes||[]).map((r,j)=>`<p><span class="badge">${esc(r.tipo)}</span> <strong>${esc(r.data||'')}</strong> — ${esc(r.descricao)}
+<button class="smallbtn danger" onclick="db.liderancas[${pdiSel}].revisoes.splice(${j},1);re()">Excluir</button></p>`).join('')||'<p class="small">Nenhuma revisão/aditivo registrado.</p>'}
+<div class="grid2"><div><label>Tipo</label><select id="rtipo"><option>Revisão</option><option>Aditivo</option></select>
+<label>Data</label><input id="rdata" type="date"></div>
+<div><label>Descrição / o que mudou</label><textarea id="rdesc"></textarea></div></div>
+<button onclick="addRevisao()">Registrar revisão/aditivo</button></div>
+<div class="card"><h3>Devolutiva</h3><label>Registro da conversa</label>
+<textarea style="min-height:140px" onchange="db.liderancas[${pdiSel}].devolutiva=this.value;save()">${esc(L.devolutiva||'')}</textarea>
 <button onclick="window.print()">Imprimir / salvar PDF</button></div>`}
-v.innerHTML=h};
+v.innerHTML=h}
+window.addLider=()=>{if(!val('lnome'))return;db.liderancas.push({id:Date.now(),nome:val('lnome'),empresa:val('lemp'),cargo:val('lcargo'),area:val('larea'),respondeu:'Não',dataResposta:'',auto:{},lider:{},obsLider:'',acoes:[],revisoes:[],devolutiva:''});pdiSel=db.liderancas.length-1;re()};
+window.addAcaoPDI=()=>{db.liderancas[pdiSel].acoes.push({competencia:val('acomp'),meta:val('ameta'),acao:val('aacao'),responsavel:val('aresp'),prazo:val('aprazo'),evidencia:val('aev'),status:'Não iniciado'});re()};
+window.addRevisao=()=>{if(!val('rdesc'))return;db.liderancas[pdiSel].revisoes.push({tipo:val('rtipo'),data:val('rdata'),descricao:val('rdesc')});re()};
 
-window.addEmpresa=()=>{if(!$('#en').value)return;db.empresas.push({id:Date.now(),nome:$('#en').value,segmento:$('#es').value,porte:$('#ep').value,status:'Ativa',contato:'—',mv:'A preencher',plan:'A preencher'});save();tab('Empresas')};
-window.addLead=()=>{if(!$('#le').value)return;db.leads.push({id:Date.now(),empresa:$('#le').value,origem:$('#lo').value,pilar:$('#lp').value,etapa:'Novo',prox:'Qualificação'});save();tab('Comercial')};
-window.addPdi=()=>{if(!$('#pp').value)return;db.pdi.push({id:Date.now(),pessoa:$('#pp').value,competencia:$('#pc').value,meta:$('#pm').value,evidencia:'',status:'Em andamento'});save();tab('PDI')};
-window.addPdsa=()=>{if(!$('#pa').value)return;db.pdsa.push({id:Date.now(),acao:$('#pa').value,fase:'Plan',responsavel:$('#pr').value,prazo:$('#pz').value,evidencia:'',eficacia:'Não avaliada'});save();tab('PDSA Vivo')};
+/* ---------- PDSA VIVO ---------- */
+const FASES_PDSA=['Plan','Do','Study','Act','Concluído'];
+function rPDSA(v){v.innerHTML=`<h2>PDSA Vivo</h2>
+<p class="small">Cada plano mostra a fase do ciclo; evidência é pedida quando pertinente e a eficácia é registrada antes de fechar.</p>
+<div class="card"><h3>Cadastrar plano</h3><div class="grid2"><div>
+<label>Nome do plano</label><input id="plnome"><label>Empresa</label><input id="plemp">
+<label>Objetivo</label><textarea id="plobj"></textarea></div><div>
+<label>Responsável</label><input id="plresp"><label>Prazo de análise de resultados</label><input id="plprazo" type="date">
+<label>Fase inicial</label><select id="plfase">${FASES_PDSA.map(f=>`<option>${f}</option>`).join('')}</select></div></div>
+<button onclick="addPlano()">Cadastrar plano</button></div>`
++db.planos.map((p,i)=>`<div class="card"><strong style="font-size:18px">${esc(p.nome)}</strong> <span class="badge">${esc(p.fase)}</span>
+<p class="small">${esc(p.empresa)} · Responsável: ${esc(p.responsavel||'—')} · Análise de resultados: ${esc(p.prazoAnalise||'—')}</p>
+<p><strong>Objetivo:</strong> ${esc(p.objetivo||'—')}</p>
+<div class="grid2"><div><label>Fase do ciclo</label><select onchange="db.planos[${i}].fase=this.value;re()">${FASES_PDSA.map(f=>`<option ${f===p.fase?'selected':''}>${f}</option>`).join('')}</select>
+<label>Prazo de análise de resultados</label><input type="date" value="${esc(p.prazoAnalise||'')}" onchange="db.planos[${i}].prazoAnalise=this.value;save()"></div>
+<div><label>Registro de evidência</label><textarea onchange="db.planos[${i}].evidencia=this.value;save()">${esc(p.evidencia||'')}</textarea>
+<label>Anexar evidência (arquivo)</label><input type="file" onchange="db.planos[${i}].anexo=this.files[0]?this.files[0].name:'';re()">
+${p.anexo?`<span class="badge">Anexo: ${esc(p.anexo)}</span>`:''}
+<label>O plano foi eficaz?</label><select onchange="db.planos[${i}].eficacia=this.value;save()">${['Não avaliada','Sim','Parcialmente','Não'].map(f=>`<option ${f===p.eficacia?'selected':''}>${f}</option>`).join('')}</select></div></div>
+<h3>Ações do plano (5W2H)</h3>
+${(p.acoes||[]).map((a,j)=>`<div class="card" style="background:#f7fafb"><strong>${esc(a.what)}</strong> <span class="badge">${esc(a.fase)}</span>
+<table><tr><th style="width:180px">What — o quê</th><td>${esc(a.what)}</td></tr>
+<tr><th>Why — por quê</th><td>${esc(a.why)}</td></tr><tr><th>Where — onde</th><td>${esc(a.where)}</td></tr>
+<tr><th>When — quando</th><td>${esc(a.when||'—')}</td></tr><tr><th>Who — quem</th><td>${esc(a.who)}</td></tr>
+<tr><th>How — como</th><td>${esc(a.how)}</td></tr><tr><th>How much — quanto custa</th><td>${esc(a.howmuch)}</td></tr></table>
+<div class="grid2"><div><label>Fase</label><select onchange="db.planos[${i}].acoes[${j}].fase=this.value;save()">${FASES_PDSA.map(f=>`<option ${f===a.fase?'selected':''}>${f}</option>`).join('')}</select></div>
+<div><label>Evidência</label><input value="${esc(a.evidencia||'')}" onchange="db.planos[${i}].acoes[${j}].evidencia=this.value;save()">
+<label>Eficaz?</label><select onchange="db.planos[${i}].acoes[${j}].eficacia=this.value;save()">${['Não avaliada','Sim','Parcialmente','Não'].map(f=>`<option ${f===a.eficacia?'selected':''}>${f}</option>`).join('')}</select></div></div>
+<button class="smallbtn danger" onclick="db.planos[${i}].acoes.splice(${j},1);re()">Excluir ação</button></div>`).join('')||'<p class="small">Nenhuma ação.</p>'}
+<h3>Nova ação 5W2H</h3><div class="grid2"><div>
+<label>What — o quê será feito</label><input id="awhat${i}"><label>Why — por quê</label><input id="awhy${i}">
+<label>Where — onde</label><input id="awhere${i}"><label>When — quando (prazo)</label><input id="awhen${i}" type="date"></div><div>
+<label>Who — quem é responsável</label><input id="awho${i}"><label>How — como será feito</label><textarea id="ahow${i}"></textarea>
+<label>How much — quanto custa</label><input id="ahowmuch${i}"></div></div>
+<button onclick="addAcaoPDSA(${i})">Adicionar ação 5W2H</button>
+<button class="danger" onclick="if(confirm('Excluir plano?')){db.planos.splice(${i},1);re()}">Excluir plano</button></div>`).join('')}
+window.addPlano=()=>{if(!val('plnome'))return;db.planos.push({id:Date.now(),nome:val('plnome'),empresa:val('plemp'),objetivo:val('plobj'),responsavel:val('plresp'),prazoAnalise:val('plprazo'),fase:val('plfase'),evidencia:'',anexo:'',eficacia:'Não avaliada',acoes:[]});re()};
+window.addAcaoPDSA=i=>{if(!val('awhat'+i))return;db.planos[i].acoes.push({id:Date.now(),what:val('awhat'+i),why:val('awhy'+i),where:val('awhere'+i),when:val('awhen'+i),who:val('awho'+i),how:val('ahow'+i),howmuch:val('ahowmuch'+i),fase:'Plan',evidencia:'',eficacia:'Não avaliada'});re()};
+
+/* ---------- TREINAMENTO / UNIVERSIDADE DIGITAL ---------- */
+function rTreino(v){const m=db.modulos[modSel];
+let h=`<h2>Treinamento · Universidade Digital Hábilis</h2>
+<div class="card"><h3>Criar módulo</h3><label>Título do módulo</label><input id="mtit">
+<label>Descrição</label><textarea id="mdesc"></textarea><button onclick="addModulo()">Criar módulo</button></div>
+<div class="subnav">${db.modulos.map((x,i)=>`<button class="${i===modSel?'on':''}" onclick="modSel=${i};tab('Treinamento')">${esc(x.titulo)}</button>`).join('')}</div>`;
+if(!m){v.innerHTML=h+'<div class="card">Crie um módulo.</div>';return}
+const sec=(titulo,key,fields)=>`<div class="card"><h3>${titulo}</h3>
+${(m[key]||[]).map((it,j)=>`<p><strong>${esc(it.titulo||it.nome||it.aluno||'')}</strong> ${it.link?`· <a href="${esc(it.link)}" target="_blank" rel="noopener">abrir</a>`:''}
+<span class="small">${esc(it.descricao||it.conteudo||it.nota&&('Nota: '+it.nota)||'')}</span>
+<button class="smallbtn danger" onclick="db.modulos[${modSel}].${key}.splice(${j},1);re()">Excluir</button></p>`).join('')||'<p class="small">Nada cadastrado.</p>'}
+${fields}<button onclick="addItem('${key}')">Adicionar</button></div>`;
+h+=`<div class="card"><strong style="font-size:18px">${esc(m.titulo)}</strong><p>${esc(m.descricao||'')}</p></div>`;
+h+=sec('Materiais do módulo','materiais',`<label>Título do material</label><input id="f-materiais-titulo">
+<label>Link ou arquivo (URL)</label><input id="f-materiais-link"><label>Descrição</label><input id="f-materiais-descricao">`);
+h+=sec('Aulas','aulas',`<label>Título da aula</label><input id="f-aulas-titulo">
+<label>Link da aula (vídeo/encontro)</label><input id="f-aulas-link"><label>Descrição</label><input id="f-aulas-descricao">`);
+h+=sec('Exercícios','exercicios',`<label>Título do exercício</label><input id="f-exercicios-titulo">
+<label>Enunciado</label><textarea id="f-exercicios-descricao"></textarea><label>Link (opcional)</label><input id="f-exercicios-link">`);
+h+=sec('Avaliações','avaliacoes',`<label>Título da avaliação</label><input id="f-avaliacoes-titulo">
+<label>Descrição / critérios</label><textarea id="f-avaliacoes-descricao"></textarea><label>Link da avaliação</label><input id="f-avaliacoes-link">`);
+h+=`<div class="card"><h3>Fóruns</h3>
+${(m.foruns||[]).map((f,j)=>`<div class="card" style="background:#f7fafb"><strong>${esc(f.titulo)}</strong>
+${(f.posts||[]).map(p=>`<p class="small"><strong>${esc(p.autor)}:</strong> ${esc(p.texto)}</p>`).join('')}
+<div class="grid2"><div><label>Seu nome</label><input id="fautor${j}"></div>
+<div><label>Mensagem</label><input id="ftexto${j}"></div></div>
+<button class="smallbtn" onclick="addPost(${j})">Publicar no fórum</button>
+<button class="smallbtn danger" onclick="db.modulos[${modSel}].foruns.splice(${j},1);re()">Excluir fórum</button></div>`).join('')||'<p class="small">Nenhum fórum.</p>'}
+<label>Novo fórum — tema</label><input id="novof"><button onclick="addForum()">Criar fórum</button></div>`;
+h+=`<div class="card"><h3>Notas</h3><table><tr><th>Aluno</th><th>Avaliação</th><th>Nota</th><th></th></tr>
+${(m.notas||[]).map((n,j)=>`<tr><td>${esc(n.aluno)}</td><td>${esc(n.avaliacao)}</td><td><strong>${esc(n.nota)}</strong></td>
+<td><button class="smallbtn danger" onclick="db.modulos[${modSel}].notas.splice(${j},1);re()">Excluir</button></td></tr>`).join('')}</table>
+<div class="grid2"><div><label>Aluno</label><input id="naluno"><label>Avaliação</label><input id="naval"></div>
+<div><label>Nota</label><input id="nnota" placeholder="Ex.: 8,5"></div></div>
+<button onclick="addNota()">Disponibilizar nota</button></div>`;
+v.innerHTML=h}
+window.addModulo=()=>{if(!val('mtit'))return;db.modulos.push({id:Date.now(),titulo:val('mtit'),descricao:val('mdesc'),materiais:[],aulas:[],exercicios:[],avaliacoes:[],foruns:[],notas:[]});modSel=db.modulos.length-1;re()};
+window.addItem=key=>{const t=val('f-'+key+'-titulo');if(!t)return;db.modulos[modSel][key].push({titulo:t,link:val('f-'+key+'-link'),descricao:val('f-'+key+'-descricao')});re()};
+window.addForum=()=>{if(!val('novof'))return;db.modulos[modSel].foruns.push({titulo:val('novof'),posts:[]});re()};
+window.addPost=j=>{if(!val('ftexto'+j))return;db.modulos[modSel].foruns[j].posts.push({autor:val('fautor'+j)||'Heliene',texto:val('ftexto'+j)});re()};
+window.addNota=()=>{if(!val('naluno'))return;db.modulos[modSel].notas.push({aluno:val('naluno'),avaliacao:val('naval'),nota:val('nnota')});re()};
+
+/* ---------- ACESSOS ---------- */
+function rAcessos(v){v.innerHTML=`<h2>Controle de Acessos</h2>
+<div class="card"><h3>Cadastrar usuário</h3><div class="grid2"><div>
+<label>Nome</label><input id="unome"><label>E-mail</label><input id="uemail" type="email"></div><div>
+<label>Perfil</label><select id="uperfil">${db.perfis.map(p=>`<option>${esc(p)}</option>`).join('')}</select>
+<label>Empresa</label><input id="uemp" value="Hábilis"></div></div>
+<button onclick="addUsuario()">Cadastrar</button></div>
+<div class="card"><h3>Perfis</h3>${db.perfis.map((p,i)=>`<span class="badge">${esc(p)}</span>
+<button class="smallbtn danger" onclick="db.perfis.splice(${i},1);re()">excluir</button>`).join(' ')}
+<div class="row" style="margin-top:10px"><input id="novoperfil" style="max-width:280px" placeholder="Novo perfil">
+<button class="alt" onclick="addPerfil()">Adicionar perfil</button></div></div>
+<div class="card"><h3>Usuários</h3><table><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Empresa</th><th>Status</th><th>Ações</th></tr>
+${db.usuarios.map((u,i)=>`<tr><td><strong>${esc(u.nome)}</strong></td><td>${esc(u.email)}</td>
+<td><select onchange="db.usuarios[${i}].perfil=this.value;save()">${db.perfis.map(p=>`<option ${p===u.perfil?'selected':''}>${esc(p)}</option>`).join('')}</select></td>
+<td>${esc(u.empresa)}</td><td><span class="badge ${u.status==='Bloqueado'?'bad':''}">${esc(u.status)}</span></td>
+<td><button class="smallbtn alt" onclick="db.usuarios[${i}].status=db.usuarios[${i}].status==='Bloqueado'?'Ativo':'Bloqueado';re()">${u.status==='Bloqueado'?'Desbloquear':'Bloquear'}</button>
+<button class="smallbtn danger" onclick="if(confirm('Excluir usuário?')){db.usuarios.splice(${i},1);re()}">Excluir</button></td></tr>`).join('')}
+</table></div>`}
+window.addUsuario=()=>{if(!val('unome'))return;db.usuarios.push({id:Date.now(),nome:val('unome'),email:val('uemail'),perfil:val('uperfil'),empresa:val('uemp'),status:'Ativo'});re()};
+window.addPerfil=()=>{const p=val('novoperfil');if(p&&!db.perfis.includes(p)){db.perfis.push(p);re()}};
+
+/* ---------- FINANCEIRO ---------- */
+function rFin(v){const tot=s=>db.financeiro.filter(f=>f.status===s).reduce((a,f)=>a+(+f.valor||0),0);
+v.innerHTML=`<h2>Financeiro · Hábilis</h2><div class="grid">
+<div class="card"><div class="small">Faturamento recebido</div><div class="big">${money(tot('Pago'))}</div></div>
+<div class="card"><div class="small">A receber (pendente)</div><div class="big">${money(tot('Pendente'))}</div></div>
+<div class="card"><div class="small">Em atraso</div><div class="big">${money(tot('Atrasado'))}</div></div>
+<div class="card"><div class="small">Total registrado</div><div class="big">${money(db.financeiro.reduce((a,f)=>a+(+f.valor||0),0))}</div></div></div>
+<div class="card"><h3>Registrar faturamento</h3><div class="grid2"><div>
+<label>Empresa / cliente</label><input id="finemp"><label>Descrição</label><input id="findesc"></div><div>
+<label>Valor (R$)</label><input id="finvalor" type="number" step="0.01" min="0">
+<label>Vencimento</label><input id="finvenc" type="date">
+<label>Status</label><select id="finstatus"><option>Pendente</option><option>Pago</option><option>Atrasado</option></select></div></div>
+<button onclick="addFin()">Registrar</button></div>
+<div class="card"><h3>Registros de faturamento</h3><table><tr><th>Empresa</th><th>Descrição</th><th>Valor</th><th>Vencimento</th><th>Status</th><th></th></tr>
+${db.financeiro.map((f,i)=>`<tr><td><strong>${esc(f.empresa)}</strong></td><td>${esc(f.descricao)}</td><td>${money(f.valor)}</td><td>${esc(f.vencimento||'—')}</td>
+<td><select onchange="db.financeiro[${i}].status=this.value;re()">${['Pendente','Pago','Atrasado'].map(s=>`<option ${s===f.status?'selected':''}>${s}</option>`).join('')}</select></td>
+<td><button class="smallbtn danger" onclick="db.financeiro.splice(${i},1);re()">Excluir</button></td></tr>`).join('')}
+</table></div>`}
+window.addFin=()=>{if(!val('finemp'))return;db.financeiro.push({id:Date.now(),empresa:val('finemp'),descricao:val('findesc'),valor:+val('finvalor')||0,vencimento:val('finvenc'),status:val('finstatus')});re()};
+
+/* ---------- PLANEJAMENTO ---------- */
+function rPlan(v){const now=new Date(),y=now.getFullYear(),mo=now.getMonth();
+const first=new Date(y,mo,1),days=new Date(y,mo+1,0).getDate(),start=first.getDay();
+const mes=first.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+const itens=db.planejamento.filter(p=>planNivel==='Todos'||p.nivel===planNivel);
+let cal='';for(let i=0;i<start;i++)cal+='<div></div>';
+for(let d=1;d<=days;d++){const iso=`${y}-${String(mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+const doDia=itens.filter(p=>p.data===iso);
+cal+=`<div class="day"><b>${d}</b>${doDia.map(p=>`<div><span class="badge">${esc(p.nivel)}</span> ${esc(p.titulo)}</div>`).join('')}</div>`}
+v.innerHTML=`<h2>Planejamento · Hábilis</h2>
+<div class="subnav">${['Todos','Estratégico','Tático','Operacional'].map(n=>`<button class="${n===planNivel?'on':''}" onclick="planNivel='${n}';tab('Planejamento')">${n}</button>`).join('')}</div>
+<div class="card"><h3>Novo item de planejamento</h3><div class="grid2"><div>
+<label>Nível</label><select id="plnnivel"><option>Estratégico</option><option>Tático</option><option>Operacional</option></select>
+<label>Título</label><input id="plntit"></div><div>
+<label>Data</label><input id="plndata" type="date"><label>Responsável</label><input id="plnresp" value="Heliene">
+<label>Status</label><select id="plnstatus"><option>Planejado</option><option>Em andamento</option><option>Concluído</option></select></div></div>
+<button onclick="addPlan()">Adicionar</button></div>
+<div class="card"><h3>Calendário — ${esc(mes)}</h3>
+<div class="cal">${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d=>`<div class="small" style="text-align:center"><strong>${d}</strong></div>`).join('')}${cal}</div></div>
+<div class="card"><h3>Itens (${esc(planNivel)})</h3><table><tr><th>Nível</th><th>Título</th><th>Data</th><th>Responsável</th><th>Status</th><th></th></tr>
+${itens.map(p=>{const i=db.planejamento.indexOf(p);return `<tr><td><span class="badge">${esc(p.nivel)}</span></td><td><strong>${esc(p.titulo)}</strong></td>
+<td>${esc(p.data||'—')}</td><td>${esc(p.responsavel)}</td>
+<td><select onchange="db.planejamento[${i}].status=this.value;save()">${['Planejado','Em andamento','Concluído'].map(s=>`<option ${s===p.status?'selected':''}>${s}</option>`).join('')}</select></td>
+<td><button class="smallbtn danger" onclick="db.planejamento.splice(${i},1);re()">Excluir</button></td></tr>`}).join('')}
+</table></div>`}
+window.addPlan=()=>{if(!val('plntit'))return;db.planejamento.push({id:Date.now(),nivel:val('plnnivel'),titulo:val('plntit'),data:val('plndata'),responsavel:val('plnresp'),status:val('plnstatus')});re()};
+
+/* ---------- MENSAGERIA ---------- */
+function rMsg(v){v.innerHTML=`<h2>Mensageria</h2>
+<p class="small">Mensagem exibida ao cliente ao acessar o Portal — para todos, uma empresa ou um usuário, com registro e confirmação de leitura.</p>
+<div class="card"><h3>Nova mensagem</h3>
+<label>Destinatários</label><select id="msgdest" onchange="document.getElementById('msgalvo').style.display=this.value==='Todos'?'none':'block'">
+<option>Todos</option><option>Uma empresa</option><option>Um usuário</option></select>
+<div id="msgalvo" style="display:none"><label>Empresa ou usuário</label>
+<input id="msgalvo" list="alvos" placeholder="Nome da empresa ou do usuário">
+<datalist id="alvos">${db.empresas.map(e=>`<option value="${esc(e.nome)}">`).join('')}${db.usuarios.map(u=>`<option value="${esc(u.nome)}">`).join('')}</datalist></div>
+<label>Título</label><input id="msgtit">
+<label>Texto (formatável)</label>
+<div class="row"><button type="button" class="smallbtn alt" onclick="document.execCommand('bold')"><b>Negrito</b></button>
+<button type="button" class="smallbtn alt" onclick="document.execCommand('italic')"><i>Itálico</i></button>
+<button type="button" class="smallbtn alt" onclick="document.execCommand('underline')"><u>Sublinhado</u></button>
+<button type="button" class="smallbtn alt" onclick="document.execCommand('insertUnorderedList')">Lista</button></div>
+<div id="msgtexto" class="rich" contenteditable="true"></div>
+<label>Link (opcional)</label><input id="msglink" placeholder="https://">
+<label>Imagem (URL, opcional)</label><input id="msgimg" placeholder="https://.../imagem.jpg">
+<button onclick="addMsg()">Enviar / publicar mensagem</button></div>
+<div class="card"><h3>Mensagens registradas</h3>
+${db.mensagens.map((m,i)=>`<div class="card" style="background:#f7fafb">
+<strong>${esc(m.titulo)}</strong> <span class="badge">${esc(m.destino)}${m.alvo?' · '+esc(m.alvo):''}</span>
+<span class="badge ${m.lida?'':'warn'}">${m.lida?'Leitura confirmada':'Aguardando leitura'}</span>
+<p class="small">Registrada em ${esc(m.data)}</p><div>${m.html}</div>
+${m.link?`<p><a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.link)}</a></p>`:''}
+${m.img?`<img src="${esc(m.img)}" alt="" style="max-width:100%;border-radius:8px">`:''}
+<div class="row"><button class="smallbtn alt" onclick="db.mensagens[${i}].lida=!db.mensagens[${i}].lida;re()">${m.lida?'Desmarcar leitura':'Confirmar leitura'}</button>
+<button class="smallbtn danger" onclick="db.mensagens.splice(${i},1);re()">Excluir</button></div></div>`).join('')||'<p class="small">Nenhuma mensagem.</p>'}
+</div>`}
+window.addMsg=()=>{const html=$('#msgtexto').innerHTML.trim();if(!val('msgtit')&&!html)return;
+db.mensagens.unshift({id:Date.now(),destino:val('msgdest'),alvo:val('msgalvo'),titulo:val('msgtit'),html,link:val('msglink'),img:val('msgimg'),lida:false,
+data:new Date().toLocaleString('pt-BR',{timeZone:'America/Fortaleza'})});re()};
+
 if(sessionStorage.getItem('habilis-session'))show(sessionStorage.getItem('habilis-session'));
 </script></body></html>
